@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mây Hoa – tiệm hoa tươi hiện đại tại Hà Nội. Hoa sinh nhật, khai trương, cưới và tình yêu được tuyển chọn mỗi sáng, giao đúng hẹn.">
+  <meta name="theme-color" content="#fdf6f7">
+  <title>Mây Hoa – Tiệm hoa của những điều dịu dàng</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <span class="announcement__dot" aria-hidden="true"></span>
+      <p>Hoa tươi tuyển chọn mỗi sáng <span aria-hidden="true">·</span> Thiệp viết tay miễn phí cho mọi đơn <span aria-hidden="true">·</span> Giao hoa đúng hẹn</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#" aria-label="Mây Hoa – về đầu trang">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M24 24V42"/>
+            <path d="M24 35c-6-1-10-4.5-11-10 6 .5 10 4 11 10Z" fill="currentColor" fill-opacity=".14"/>
+            <path d="M24 32c6-1 10-4.5 11-10-6 .5-10 4-11 10Z" fill="currentColor" fill-opacity=".14"/>
+          </g>
+          <g fill="#fff" stroke="currentColor" stroke-width="1.5">
+            <ellipse cx="24" cy="11.5" rx="5.2" ry="8"/>
+            <ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(72 24 24)"/>
+            <ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(144 24 24)"/>
+            <ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(216 24 24)"/>
+            <ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(288 24 24)"/>
+          </g>
+          <circle cx="24" cy="24" r="4" fill="currentColor" opacity=".85"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Mây Hoa</span>
+          <span class="brand__sub">Florist Atelier</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#collection">Bộ sưu tập</a>
+        <a href="#story">Câu chuyện</a>
+        <a href="#steps">Cách đặt hoa</a>
+        <a href="#testimonials">Khách hàng</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="icon-btn header__search-link" href="#collection" aria-label="Tìm kiếm hoa" title="Tìm kiếm hoa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        </a>
+        <button class="icon-btn cart-trigger" type="button" data-open-cart aria-label="Mở giỏ hoa" title="Giỏ hoa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count is-empty" data-cart-count aria-hidden="true">0</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="menu-toggle__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Điều hướng trên điện thoại" hidden>
+      <a href="#collection">Bộ sưu tập</a>
+      <a href="#story">Câu chuyện</a>
+      <a href="#steps">Cách đặt hoa</a>
+      <a href="#testimonials">Khách hàng</a>
+      <a href="#contact">Liên hệ</a>
+      <a class="mobile-nav__admin" href="admin.html">Trang quản trị</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 14c-4-.5-6.5-3-7-7 4 .5 6.5 3 7 7Z"/><path d="M12 11c4-.5 6.5-3 7-7-4 .5-6.5 3-7 7Z"/></svg>
+            Tiệm hoa của những điều dịu dàng
+          </p>
+          <h1 id="heroTitle">Trao yêu thương bằng <em>những đóa hoa tươi</em> mỗi ngày.</h1>
+          <p class="hero__lead">Mây Hoa chọn từng cành hoa tươi mỗi sáng, gói trọn trong giấy lụa mềm và gửi đến người bạn thương đúng hẹn.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#collection">
+              Khám phá bộ sưu tập
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#story">Câu chuyện Mây Hoa</a>
+          </div>
+          <ul class="hero__notes" aria-label="Cam kết của Mây Hoa">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              Hoa tươi cắt mới mỗi sáng
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              Thiệp viết tay miễn phí
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              Gói quà tinh tế
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__arch">
+            <img src="assets/images/hero-bouquet.jpg" width="1400" height="2100" alt="Bó hoa hồng pastel và cẩm tú cầu cắm trong bình thủy tinh, quấn ruy băng lụa" fetchpriority="high">
+          </div>
+          <div class="hero__orbit" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="orbitPath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+              <text><textPath href="#orbitPath" startOffset="0%">HOA TƯƠI MỖI NGÀY • MÂY HOA • HÀ NỘI • </textPath></text>
+            </svg>
+            <span class="hero__orbit-center">
+              <svg viewBox="0 0 24 24"><path d="M12 12c-2-3-1.5-6 0-8 1.5 2 2 5 0 8Zm0 0c3-2 6-1.5 8 0-2 1.5-5 2-8 0Zm0 0c2 3 1.5 6 0 8-1.5-2-2-5 0-8Zm0 0c-3 2-6 1.5-8 0 2-1.5 5-2 8 0Z"/></svg>
+            </span>
+          </div>
+          <div class="hero__float hero__float--top">
+            <span class="hero__float-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-3.8-.5-6.2-2.8-7-7 3.8.5 6.2 2.8 7 7Z"/><path d="M12 12c3.8-.5 6.2-2.8 7-7-3.8.5-6.2 2.8-7 7Z"/><circle cx="12" cy="6" r="2.4"/></svg>
+            </span>
+            <span><strong>Hoa tươi tuyển chọn</strong><small>Cắt mới mỗi sáng</small></span>
+          </div>
+          <div class="hero__float hero__float--bottom">
+            <span class="hero__float-icon hero__float-icon--heart">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7.4a4 4 0 0 1 7 3C19 15.6 12 20 12 20Z"/></svg>
+            </span>
+            <span><strong>Thiệp viết tay</strong><small>Miễn phí cho mọi đơn</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust" aria-label="Vì sao chọn Mây Hoa">
+      <div class="container trust__grid">
+        <div class="trust__item">
+          <span class="trust__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-3.8-.5-6.2-2.8-7-7 3.8.5 6.2 2.8 7 7Z"/><path d="M12 11c3.8-.5 6.2-2.8 7-7-3.8.5-6.2 2.8-7 7Z"/><circle cx="12" cy="6" r="2.5"/></svg></span>
+          <div><h2>Hoa tươi mỗi ngày</h2><p>Tuyển chọn kỹ từng cành hoa trước khi cắm.</p></div>
+        </div>
+        <div class="trust__item">
+          <span class="trust__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h11V6H3v8Z"/><path d="M14 9h4l3 3.2V14h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg></span>
+          <div><h2>Giao đúng hẹn</h2><p>Chọn ngày giao, Mây Hoa trao đúng người nhận.</p></div>
+        </div>
+        <div class="trust__item">
+          <span class="trust__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><path d="m4 8 8 6 8-6"/></svg></span>
+          <div><h2>Gửi gắm trọn vẹn</h2><p>Thiệp viết tay theo đúng lời bạn muốn nhắn.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="section collection" id="collection" aria-labelledby="collectionTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Bộ sưu tập</p>
+            <h2 id="collectionTitle">Chọn bó hoa hợp với <em>khoảnh khắc</em> của bạn.</h2>
+          </div>
+          <p class="section-head__lead">Từ sinh nhật, khai trương đến ngày cưới hay lời yêu chưa kịp nói — mỗi bó hoa đều được chuẩn bị riêng cho người nhận.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="chips" id="categoryChips" role="group" aria-label="Lọc theo danh mục hoa">
+            <button class="chip is-active" type="button" data-category="all" aria-pressed="true">Tất cả</button>
+          </div>
+          <div class="catalog-tools">
+            <div class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+              <label class="sr-only" for="searchInput">Tìm hoa theo tên</label>
+              <input id="searchInput" type="search" placeholder="Tìm tên hoa, ví dụ: hồng pastel…" autocomplete="off" spellcheck="false">
+              <button class="search-box__clear" id="searchClear" type="button" aria-label="Xóa từ khóa tìm kiếm" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+              </button>
+            </div>
+            <div class="sort-box">
+              <label class="sr-only" for="sortSelect">Sắp xếp sản phẩm</label>
+              <select id="sortSelect">
+                <option value="featured">Nổi bật trước</option>
+                <option value="price-asc">Giá thấp đến cao</option>
+                <option value="price-desc">Giá cao đến thấp</option>
+                <option value="name">Tên A – Z</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <p id="productCount" class="catalog-count" aria-live="polite">Đang tải bộ sưu tập…</p>
+          <button class="link-btn" id="resetFiltersBtn" type="button" hidden>
+            Xóa bộ lọc
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div id="catalogStatus" class="catalog-status" role="status"></div>
+        <div id="productGrid" class="product-grid" aria-live="polite" aria-busy="true"></div>
+        <div class="load-more-wrap">
+          <button class="btn btn--ghost" id="loadMoreBtn" type="button" hidden>
+            Xem thêm hoa
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story" id="story" aria-labelledby="storyTitle">
+      <div class="container story__grid">
+        <div class="story__visual reveal">
+          <div class="story__image-wrap">
+            <img src="assets/images/story-tulips.jpg" width="1400" height="2100" loading="lazy" alt="Bó hoa tulip hồng cắm trong bình thủy tinh bên cửa sổ ngập nắng" class="story__image">
+          </div>
+          <div class="story__card">
+            <span class="story__card-mark" aria-hidden="true">“</span>
+            <p>Một bó hoa đẹp không chỉ ở sắc màu, mà còn ở cảm giác được nâng niu khi mở lớp giấy gói.</p>
+            <span class="story__card-by">Đội ngũ Mây Hoa</span>
+          </div>
+          <span class="story__stamp" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7.4a4 4 0 0 1 7 3C19 15.6 12 20 12 20Z"/></svg>
+            Làm bằng cả trái tim
+          </span>
+        </div>
+
+        <div class="story__content reveal">
+          <p class="eyebrow">Câu chuyện của Mây Hoa</p>
+          <h2 id="storyTitle">Mỗi bó hoa là một <em>lời nhắn</em> chưa kịp nói.</h2>
+          <p>Mây Hoa bắt đầu từ một góc nhỏ ngập nắng, nơi những cành hoa mỗi sáng được chọn lọc, cắt tỉa và cắm thử trước khi trao đi. Chúng mình tin rằng một món quà tinh tế có thể làm dịu cả một ngày dài.</p>
+          <p>Vì thế, mỗi bó hoa đều được gói trong giấy lụa mềm, thắt ruy băng lụa và kèm tấm thiệp viết tay theo đúng lời bạn muốn gửi. Từng chi tiết nhỏ đều được chăm chút để người nhận cảm thấy được yêu thương.</p>
+          <ul class="story__values">
+            <li>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+              <div><strong>Chọn hoa kỹ mỗi sáng</strong><small>Hoa tươi, màu hài hòa, cành khỏe và nở đúng độ.</small></div>
+            </li>
+            <li>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+              <div><strong>Gói quà bằng giấy lụa và ruy băng lụa</strong><small>Tông màu pastel nhẹ nhàng, chỉn chu từ ngoài vào trong.</small></div>
+            </li>
+            <li>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+              <div><strong>Thiệp viết tay theo lời bạn gửi</strong><small>Bạn chỉ cần nhập lời chúc, phần còn lại để Mây Hoa lo.</small></div>
+            </li>
+          </ul>
+          <a class="text-link" href="#collection">
+            Chọn bó hoa cho hôm nay
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section steps" id="steps" aria-labelledby="stepsTitle">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <div>
+            <p class="eyebrow">Thật nhẹ nhàng</p>
+            <h2 id="stepsTitle">Đặt hoa chỉ trong <em>ba bước.</em></h2>
+          </div>
+          <p class="section-head__lead">Không cần gọi điện trước. Bạn chọn hoa, để lại lời nhắn, Mây Hoa sẽ chuẩn bị và giao đúng ngày.</p>
+        </div>
+        <div class="steps__grid">
+          <article class="step-card reveal">
+            <div class="step-card__top">
+              <span class="step-card__number">01</span>
+              <span class="step-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-3.8-.5-6.2-2.8-7-7 3.8.5 6.2 2.8 7 7Z"/><path d="M12 11c3.8-.5 6.2-2.8 7-7-3.8.5-6.2 2.8-7 7Z"/><circle cx="12" cy="6" r="2.5"/></svg></span>
+            </div>
+            <h3>Chọn bó hoa bạn thích</h3>
+            <p>Lọc theo dịp tặng hoặc tìm theo tên hoa. Nhấn vào sản phẩm để xem chi tiết và thêm vào giỏ.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-card__top">
+              <span class="step-card__number">02</span>
+              <span class="step-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><path d="m4 8 8 6 8-6"/></svg></span>
+            </div>
+            <h3>Gửi lời nhắn trên thiệp</h3>
+            <p>Điền tên, số điện thoại, địa chỉ và ngày giao. Thêm lời chúc để Mây Hoa viết tay lên thiệp.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-card__top">
+              <span class="step-card__number">03</span>
+              <span class="step-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h11V6H3v8Z"/><path d="M14 9h4l3 3.2V14h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg></span>
+            </div>
+            <h3>Hoa đến tay người thương</h3>
+            <p>Mây Hoa gọi xác nhận, gói hoa thật kỹ và trao đúng hẹn. Bạn chỉ cần chờ tin vui được gửi đi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials" id="testimonials" aria-labelledby="testimonialsTitle">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <div>
+            <p class="eyebrow">Khách hàng nói về Mây Hoa</p>
+            <h2 id="testimonialsTitle">Niềm vui được <em>trao đi</em> mỗi ngày.</h2>
+          </div>
+        </div>
+        <div class="testimonials__grid">
+          <figure class="testimonial reveal">
+            <div class="testimonial__stars" aria-label="5 trên 5 sao">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg>
+            </div>
+            <blockquote>“Bó hồng pastel mình đặt tặng mẹ đẹp hơn cả mong đợi. Giấy gói và tấm thiệp viết tay được chăm chút đến từng chi tiết.”</blockquote>
+            <figcaption>
+              <span class="testimonial__avatar">NA</span>
+              <span><strong>Ngọc Anh</strong><small>Khách hàng tại Hà Nội</small></span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="testimonial__stars" aria-label="5 trên 5 sao">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg>
+            </div>
+            <blockquote>“Đặt giỏ hoa khai trương cho công ty, giao đúng giờ hẹn và màu hoa hài hòa với không gian. Sẽ còn đặt Mây Hoa dài dài.”</blockquote>
+            <figcaption>
+              <span class="testimonial__avatar">MT</span>
+              <span><strong>Minh Thư</strong><small>Khách hàng doanh nghiệp</small></span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="testimonial__stars" aria-label="5 trên 5 sao">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg>
+            </div>
+            <blockquote>“Mình đặt online lúc tối muộn mà thao tác rất nhanh. Hoa được giao sáng hôm sau, cánh hoa còn căng mọng và thơm dịu.”</blockquote>
+            <figcaption>
+              <span class="testimonial__avatar">HN</span>
+              <span><strong>Hoàng Nam</strong><small>Khách hàng tại Hà Nội</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="ctaTitle">
+      <div class="container">
+        <div class="cta__inner reveal">
+          <svg class="cta__flower" viewBox="0 0 240 240" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="120" cy="120" r="34"/>
+              <path d="M120 86c-22-34-22-58 0-72 22 14 22 38 0 72Z"/>
+              <path d="M120 86c-22-34-22-58 0-72 22 14 22 38 0 72Z" transform="rotate(60 120 120)"/>
+              <path d="M120 86c-22-34-22-58 0-72 22 14 22 38 0 72Z" transform="rotate(120 120 120)"/>
+              <path d="M120 86c-22-34-22-58 0-72 22 14 22 38 0 72Z" transform="rotate(180 120 120)"/>
+              <path d="M120 86c-22-34-22-58 0-72 22 14 22 38 0 72Z" transform="rotate(240 120 120)"/>
+              <path d="M120 86c-22-34-22-58 0-72 22 14 22 38 0 72Z" transform="rotate(300 120 120)"/>
+              <path d="M120 154v66M120 196c-24-2-40-16-45-40 24 2 40 16 45 40ZM120 186c24-2 40-16 45-40-24 2-40 16-45 40Z"/>
+            </g>
+          </svg>
+          <div class="cta__content">
+            <p class="eyebrow">Một món quà thật ý nghĩa</p>
+            <h2 id="ctaTitle">Hôm nay, bạn muốn gửi yêu thương đến <em>ai?</em></h2>
+            <p>Chọn một bó hoa, viết vài lời nhắn. Phần gói quà và trao gửi, hãy để Mây Hoa lo.</p>
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--primary" href="#collection">
+              Chọn hoa ngay
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="cta__phone" href="tel:0909123456">
+              <span class="cta__phone-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg></span>
+              <span>Cần tư vấn? Gọi <strong data-shop-phone>0909 123 456</strong></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#" aria-label="Mây Hoa – về đầu trang">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M24 24V42"/><path d="M24 35c-6-1-10-4.5-11-10 6 .5 10 4 11 10Z" fill="currentColor" fill-opacity=".14"/><path d="M24 32c6-1 10-4.5 11-10-6 .5-10 4-11 10Z" fill="currentColor" fill-opacity=".14"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <ellipse cx="24" cy="11.5" rx="5.2" ry="8"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(72 24 24)"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(144 24 24)"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(216 24 24)"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(288 24 24)"/>
+            </g>
+            <circle cx="24" cy="24" r="4" fill="currentColor" opacity=".85"/>
+          </svg>
+          <span class="brand__text"><span class="brand__name">Mây Hoa</span><span class="brand__sub">Florist Atelier</span></span>
+        </a>
+        <p class="footer__about">Tiệm hoa của những điều dịu dàng. Chúng mình chọn hoa tươi mỗi sáng và trao gửi từng bó hoa như một lời nhắn chân thành.</p>
+        <p class="footer__hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Mở cửa <span data-shop-hours>08:00 – 21:00 mỗi ngày</span></p>
+      </div>
+      <div class="footer__col">
+        <h3>Khám phá</h3>
+        <a href="#collection">Bộ sưu tập hoa</a>
+        <a href="#story">Câu chuyện Mây Hoa</a>
+        <a href="#steps">Cách đặt hoa</a>
+        <a href="#testimonials">Khách hàng nói gì</a>
+      </div>
+      <div class="footer__col">
+        <h3>Mây Hoa gửi bạn</h3>
+        <p>Hoa sinh nhật, khai trương, cưới và tình yêu — được chuẩn bị riêng cho từng dịp.</p>
+        <p>Thiệp viết tay miễn phí cho mọi đơn hoa.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Liên hệ</h3>
+        <a class="footer__contact" href="tel:0909123456" data-shop-phone>0909 123 456</a>
+        <a class="footer__contact" href="mailto:hello@mayhoa.vn" data-shop-email>hello@mayhoa.vn</a>
+        <p class="footer__contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span data-shop-address>Số 18 phố Hoa Sữa, Tây Hồ, Hà Nội</span></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-shop-year>2026</span> Mây Hoa. Làm bằng sự dịu dàng.</p>
+      <div class="footer__bottom-links">
+        <span>Hoa tươi mỗi ngày</span>
+        <a href="admin.html">Quản trị viên</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thanh giỏ hàng cho điện thoại -->
+  <button class="mobile-cart-bar" id="mobileCartBar" type="button" data-open-cart hidden>
+    <span class="mobile-cart-bar__left">
+      <span class="mobile-cart-bar__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><span data-cart-count>0</span></span>
+      Xem giỏ hoa
+    </span>
+    <strong id="mobileCartTotal">0₫</strong>
+  </button>
+
+  <!-- MODAL CHI TIẾT SẢN PHẨM -->
+  <dialog class="modal modal--product" id="productDialog" aria-labelledby="productDialogTitle">
+    <div class="modal__panel">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Đóng chi tiết sản phẩm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="productDialogContent"></div>
+    </div>
+  </dialog>
+
+  <!-- DRAWER GIỎ HÀNG -->
+  <dialog class="drawer" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="drawer__inner">
+      <header class="drawer__header">
+        <div>
+          <p class="eyebrow">Giỏ hoa của bạn</p>
+          <h2 id="cartTitle">Sẵn sàng trao gửi <span class="drawer__count" id="cartTitleCount">0 sản phẩm</span></h2>
+        </div>
+        <button class="modal__close modal__close--static" type="button" data-close-dialog aria-label="Đóng giỏ hàng">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer__content" id="cartContent"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL ĐẶT HÀNG -->
+  <dialog class="modal modal--checkout" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <div class="modal__panel modal__panel--wide">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Đóng form đặt hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="checkout">
+        <div class="checkout__main">
+          <p class="eyebrow">Chỉ còn một bước</p>
+          <h2 id="checkoutTitle">Thông tin nhận hoa</h2>
+          <p class="checkout__intro">Điền thông tin người nhận và lời chúc. Mây Hoa sẽ gọi xác nhận đơn trước khi giao.</p>
+
+          <form id="checkoutForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="customerName">Họ và tên người đặt <span aria-hidden="true">*</span></label>
+                <input id="customerName" name="customer_name" type="text" autocomplete="name" maxlength="80" placeholder="Ví dụ: Nguyễn Minh Anh" aria-describedby="customerNameError">
+                <small class="field-error" id="customerNameError" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="customerPhone">Số điện thoại <span aria-hidden="true">*</span></label>
+                <input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Ví dụ: 0912 345 678" aria-describedby="customerPhoneError">
+                <small class="field-error" id="customerPhoneError" aria-live="polite"></small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="customerAddress">Địa chỉ nhận hoa <span aria-hidden="true">*</span></label>
+              <textarea id="customerAddress" name="address" rows="2" autocomplete="street-address" maxlength="240" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" aria-describedby="customerAddressError"></textarea>
+              <small class="field-error" id="customerAddressError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="deliveryDate">Ngày giao hoa <span aria-hidden="true">*</span></label>
+                <input id="deliveryDate" name="delivery_date" type="date" aria-describedby="deliveryDateError deliveryDateHint">
+                <small class="field-hint" id="deliveryDateHint">Chọn từ hôm nay trở đi.</small>
+                <small class="field-error" id="deliveryDateError" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="cardMessage">Lời chúc trên thiệp <span class="label-optional">(không bắt buộc)</span></label>
+                <textarea id="cardMessage" name="card_message" rows="2" maxlength="200" placeholder="Ví dụ: Chúc mẹ luôn vui khỏe và rạng rỡ như những đóa hoa." aria-describedby="cardMessageCounter cardMessageError"></textarea>
+                <div class="field-meta">
+                  <small class="field-error" id="cardMessageError" aria-live="polite"></small>
+                  <small class="field-hint field-counter" id="cardMessageCounter">0/200</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="message-ideas" aria-label="Gợi ý lời chúc">
+              <span>Gợi ý nhanh:</span>
+              <button type="button" data-message="Chúc mừng sinh nhật! Chúc bạn một tuổi mới thật nhiều niềm vui và luôn rạng rỡ như những đóa hoa.">Sinh nhật</button>
+              <button type="button" data-message="Chúc mừng khai trương! Chúc công ty làm ăn phát đạt, vạn sự hanh thông.">Khai trương</button>
+              <button type="button" data-message="Cảm ơn em đã đến bên anh. Yêu em thật nhiều!">Tình yêu</button>
+            </div>
+
+            <div class="payment-note">
+              <span class="payment-note__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
+              <div><strong>Thanh toán khi nhận hoa</strong><small>Mây Hoa sẽ liên hệ xác nhận đơn và phương thức thanh toán.</small></div>
+            </div>
+
+            <div class="form-alert" id="checkoutFormError" role="alert" hidden></div>
+
+            <button class="btn btn--primary btn--full" id="checkoutSubmit" type="submit">
+              <span>Xác nhận đặt hoa</span>
+              <span class="btn__total" id="checkoutSubmitTotal"></span>
+            </button>
+            <p class="secure-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+              Thông tin của bạn được dùng để liên hệ và giao hoa.
+            </p>
+          </form>
+        </div>
+        <aside class="checkout__summary" aria-label="Tóm tắt đơn hoa">
+          <h3>Đơn hoa của bạn</h3>
+          <div class="checkout__items" id="checkoutSummaryItems"></div>
+          <div class="checkout__totals">
+            <div><span>Tạm tính</span><span id="checkoutSubtotal">0₫</span></div>
+            <div><span>Thiệp viết tay</span><span class="free-tag">Miễn phí</span></div>
+            <div class="checkout__grand"><span>Tổng thanh toán</span><strong id="checkoutGrandTotal">0₫</strong></div>
+          </div>
+          <p class="checkout__gift-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7.4a4 4 0 0 1 7 3C19 15.6 12 20 12 20Z"/></svg> Mỗi bó hoa đều được gói quà và kèm thiệp viết tay theo lời bạn gửi.</p>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL ĐẶT HÀNG THÀNH CÔNG -->
+  <dialog class="modal modal--success" id="successDialog" aria-labelledby="successTitle">
+    <div class="modal__panel success-card">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Đóng thông báo đặt hàng thành công">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="success-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+      </div>
+      <p class="eyebrow">Đã ghi nhận đơn hoa</p>
+      <h2 id="successTitle">Cảm ơn <span id="successName">bạn</span> đã tin chọn Mây Hoa!</h2>
+      <p class="success-card__lead">Mây Hoa đã nhận được đơn của bạn và sẽ sớm gọi xác nhận trước khi chuẩn bị hoa.</p>
+      <div class="success-card__code">
+        <span>Mã đơn hàng</span>
+        <strong id="successCode">#MH0000</strong>
+      </div>
+      <dl class="success-card__info">
+        <div><dt>Ngày giao hoa</dt><dd id="successDate">—</dd></div>
+        <div><dt>Tổng thanh toán</dt><dd id="successTotal">0₫</dd></div>
+        <div><dt>Người đặt</dt><dd id="successRecipient">—</dd></div>
+      </dl>
+      <p class="success-card__note">Cần thay đổi thông tin? Gọi ngay <a href="tel:0909123456" data-shop-phone>0909 123 456</a> và đọc mã đơn của bạn.</p>
+      <button class="btn btn--primary btn--full" type="button" data-close-dialog>Tiếp tục chọn hoa</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" popover="manual" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

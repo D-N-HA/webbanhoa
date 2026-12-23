@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trang quản trị Mây Hoa – quản lý đơn hoa, sản phẩm và trạng thái giao hàng.">
+  <meta name="theme-color" content="#f8f5f5">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản trị – Mây Hoa</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#adminMain">Bỏ qua điều hướng</a>
+
+  <header class="admin-topbar">
+    <div class="container admin-topbar__inner">
+      <a class="brand" href="admin.html" aria-label="Mây Hoa – trang quản trị">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M24 24V42"/><path d="M24 35c-6-1-10-4.5-11-10 6 .5 10 4 11 10Z" fill="currentColor" fill-opacity=".14"/><path d="M24 32c6-1 10-4.5 11-10-6 .5-10 4-11 10Z" fill="currentColor" fill-opacity=".14"/>
+          </g>
+          <g fill="#fff" stroke="currentColor" stroke-width="1.5">
+            <ellipse cx="24" cy="11.5" rx="5.2" ry="8"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(72 24 24)"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(144 24 24)"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(216 24 24)"/><ellipse cx="24" cy="11.5" rx="5.2" ry="8" transform="rotate(288 24 24)"/>
+          </g>
+          <circle cx="24" cy="24" r="4" fill="currentColor" opacity=".85"/>
+        </svg>
+        <span class="brand__text"><span class="brand__name">Mây Hoa</span><span class="brand__sub">Florist Atelier</span></span>
+      </a>
+      <span class="admin-topbar__badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2.2 2.2L15 10.5"/></svg>
+        Trang quản trị
+      </span>
+      <div class="admin-topbar__actions">
+        <span class="admin-topbar__user" aria-hidden="true">MH</span>
+        <a class="btn btn--ghost admin-topbar__store" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+          Xem cửa hàng
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="adminMain">
+    <div class="container">
+      <section class="admin-intro" aria-labelledby="adminTitle">
+        <div>
+          <p class="eyebrow">Không gian quản trị</p>
+          <h1 id="adminTitle">Bảng điều khiển <em>Mây Hoa</em></h1>
+          <p class="admin-intro__lead">Theo dõi đơn hoa, cập nhật trạng thái giao hàng và quản lý bộ sưu tập sản phẩm tại một nơi.</p>
+        </div>
+        <div class="admin-intro__actions">
+          <span class="admin-updated" id="lastUpdated">Đang kết nối Supabase…</span>
+          <button class="btn btn--ghost" id="refreshAllBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+            <span>Làm mới dữ liệu</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="admin-alert" id="globalAlert" role="alert" hidden>
+        <span class="admin-alert__icon" aria-hidden="true">!</span>
+        <div class="admin-alert__body">
+          <strong>Chưa tải được dữ liệu quản trị</strong>
+          <p id="globalAlertText"></p>
+        </div>
+        <button class="btn btn--ghost" id="retryAllBtn" type="button">Thử lại</button>
+      </div>
+
+      <section class="stats-grid" aria-label="Tóm tắt hoạt động">
+        <article class="stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__label">Tổng đơn hoa</span>
+            <span class="stat-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+          </div>
+          <strong class="stat-card__value" id="statOrders">—</strong>
+          <small class="stat-card__note" id="statOrdersNote">Đang tải dữ liệu…</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__label">Chờ xác nhận</span>
+            <span class="stat-card__icon stat-card__icon--rose"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          </div>
+          <strong class="stat-card__value" id="statPending">—</strong>
+          <small class="stat-card__note" id="statPendingNote">Đang tải dữ liệu…</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__label">Đang giao</span>
+            <span class="stat-card__icon stat-card__icon--blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h11V6H3v8Z"/><path d="M14 9h4l3 3.2V14h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg></span>
+          </div>
+          <strong class="stat-card__value" id="statShipping">—</strong>
+          <small class="stat-card__note" id="statShippingNote">Đang tải dữ liệu…</small>
+        </article>
+        <article class="stat-card stat-card--revenue">
+          <div class="stat-card__top">
+            <span class="stat-card__label">Doanh thu ghi nhận</span>
+            <span class="stat-card__icon stat-card__icon--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 7.5l3 4 3-4M12 11.5v5M9.5 12.5h5M9.5 15h5"/></svg></span>
+          </div>
+          <strong class="stat-card__value" id="statRevenue">—</strong>
+          <small class="stat-card__note" id="statRevenueNote">Không gồm đơn đã hủy</small>
+        </article>
+      </section>
+
+      <div class="admin-tabs" role="tablist" aria-label="Khu vực quản trị">
+        <button class="admin-tab is-active" id="tabOrders" type="button" role="tab" aria-selected="true" aria-controls="panelOrders" data-tab="orders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          Đơn hàng
+          <span class="admin-tab__count" id="tabOrdersCount">—</span>
+        </button>
+        <button class="admin-tab" id="tabProducts" type="button" role="tab" aria-selected="false" aria-controls="panelProducts" data-tab="products" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-3.8-.5-6.2-2.8-7-7 3.8.5 6.2 2.8 7 7Z"/><path d="M12 11c3.8-.5 6.2-2.8 7-7-3.8.5-6.2 2.8-7 7Z"/><circle cx="12" cy="6" r="2.5"/></svg>
+          Sản phẩm
+          <span class="admin-tab__count" id="tabProductsCount">—</span>
+        </button>
+      </div>
+
+      <!-- PANEL ĐƠN HÀNG -->
+      <section class="admin-panel" id="panelOrders" role="tabpanel" aria-labelledby="tabOrders">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Danh sách đơn hoa</h2>
+              <p>Đơn mới nhất ở trên cùng. Chọn trạng thái trong bảng để cập nhật đơn.</p>
+            </div>
+            <button class="icon-btn panel-refresh" id="reloadOrdersBtn" type="button" aria-label="Làm mới danh sách đơn hàng" title="Làm mới danh sách đơn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+            </button>
+          </div>
+
+          <div class="panel-toolbar">
+            <div class="search-box admin-search">
+              <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+              <label class="sr-only" for="orderSearchInput">Tìm đơn hàng</label>
+              <input id="orderSearchInput" type="search" placeholder="Tìm theo mã đơn, tên khách hoặc SĐT…" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="sort-box admin-filter">
+              <label class="sr-only" for="orderStatusFilter">Lọc theo trạng thái đơn</label>
+              <select id="orderStatusFilter">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                <option value="Đang chuẩn bị">Đang chuẩn bị</option>
+                <option value="Đang giao">Đang giao</option>
+                <option value="Hoàn thành">Hoàn thành</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"/></svg>
+            </div>
+          </div>
+
+          <div id="ordersContent" class="admin-content" aria-live="polite">
+            <div class="admin-loading"><span class="spinner" aria-hidden="true"></span><p>Đang tải danh sách đơn hoa…</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL SẢN PHẨM -->
+      <section class="admin-panel" id="panelProducts" role="tabpanel" aria-labelledby="tabProducts" hidden>
+        <div class="products-layout">
+          <aside class="panel-card product-form-card">
+            <div class="panel-head panel-head--compact">
+              <div>
+                <h2>Thêm sản phẩm mới</h2>
+                <p>Điền thông tin bó hoa để đưa lên trang bán hàng.</p>
+              </div>
+            </div>
+            <form id="addProductForm" novalidate>
+              <div class="field">
+                <label for="productName">Tên sản phẩm <span aria-hidden="true">*</span></label>
+                <input id="productName" name="name" type="text" maxlength="120" placeholder="Ví dụ: Bó Hồng Pastel Dịu Dàng" autocomplete="off" aria-describedby="productNameError">
+                <small class="field-error" id="productNameError" aria-live="polite"></small>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="productCategory">Danh mục <span aria-hidden="true">*</span></label>
+                  <div class="select-wrap">
+                    <select id="productCategory" name="category_id" aria-describedby="productCategoryError">
+                      <option value="">Chọn danh mục</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"/></svg>
+                  </div>
+                  <small class="field-error" id="productCategoryError" aria-live="polite"></small>
+                </div>
+                <div class="field">
+                  <label for="productStock">Số lượng trong kho <span aria-hidden="true">*</span></label>
+                  <input id="productStock" name="stock" type="number" min="0" step="1" inputmode="numeric" value="10" aria-describedby="productStockError">
+                  <small class="field-error" id="productStockError" aria-live="polite"></small>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="productPrice">Giá bán <span aria-hidden="true">*</span></label>
+                <div class="price-input">
+                  <input id="productPrice" name="price" type="number" min="0" step="1000" inputmode="numeric" placeholder="450000" aria-describedby="productPriceError productPricePreview">
+                  <span aria-hidden="true">₫</span>
+                </div>
+                <div class="field-meta">
+                  <small class="field-error" id="productPriceError" aria-live="polite"></small>
+                  <small class="field-hint price-preview" id="productPricePreview">Nhập giá bán để xem trước.</small>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="productImageUrl">Liên kết ảnh sản phẩm <span class="label-optional">(không bắt buộc)</span></label>
+                <input id="productImageUrl" name="image_url" type="url" placeholder="https://images.unsplash.com/..." autocomplete="off" spellcheck="false" aria-describedby="productImageUrlError productImageHint">
+                <small class="field-hint" id="productImageHint">Dán liên kết ảnh bắt đầu bằng http:// hoặc https://. Để trống sẽ dùng ảnh minh họa.</small>
+                <small class="field-error" id="productImageUrlError" aria-live="polite"></small>
+              </div>
+
+              <div class="field">
+                <label for="productDescription">Mô tả sản phẩm <span class="label-optional">(không bắt buộc)</span></label>
+                <textarea id="productDescription" name="description" rows="3" maxlength="500" placeholder="Ví dụ: Gồm 15 bông hồng pastel kết hợp hoa baby trắng, gói giấy lụa xám thanh lịch." aria-describedby="productDescriptionError productDescriptionHint"></textarea>
+                <div class="field-meta">
+                  <small class="field-error" id="productDescriptionError" aria-live="polite"></small>
+                  <small class="field-hint field-counter" id="productDescriptionHint">0/500</small>
+                </div>
+              </div>
+
+              <label class="check-card" for="productFeatured">
+                <input id="productFeatured" name="is_featured" type="checkbox">
+                <span class="check-card__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+                <span class="check-card__text">
+                  <strong>Đánh dấu là hoa nổi bật</strong>
+                  <small>Sản phẩm nổi bật được ưu tiên hiển thị đầu bộ sưu tập.</small>
+                </span>
+              </label>
+
+              <div class="form-alert" id="productFormError" role="alert" hidden></div>
+
+              <div class="product-form-actions">
+                <button class="btn btn--primary" id="addProductBtn" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Thêm sản phẩm</span>
+                </button>
+                <button class="btn btn--ghost" id="resetProductBtn" type="reset">Nhập lại</button>
+              </div>
+            </form>
+          </aside>
+
+          <section class="panel-card product-list-card" aria-labelledby="productListTitle">
+            <div class="panel-head panel-head--compact">
+              <div>
+                <h2 id="productListTitle">Sản phẩm trong cửa hàng</h2>
+                <p id="productListCount">Đang tải danh sách sản phẩm…</p>
+              </div>
+            </div>
+            <div class="panel-toolbar panel-toolbar--single">
+              <div class="search-box admin-search">
+                <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+                <label class="sr-only" for="productSearchInput">Tìm sản phẩm</label>
+                <input id="productSearchInput" type="search" placeholder="Tìm theo tên hoa hoặc danh mục…" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div id="productsContent" class="admin-content" aria-live="polite">
+              <div class="admin-loading"><span class="spinner" aria-hidden="true"></span><p>Đang tải danh sách sản phẩm…</p></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <p class="admin-security-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="M12 9v4M12 16v.1"/></svg>
+        Trang quản trị chưa có lớp đăng nhập và đang dùng khóa công khai của Supabase. Trước khi đưa vào sử dụng thực tế, hãy bảo vệ trang bằng Supabase Auth và chính sách RLS phù hợp.
+      </p>
+    </div>
+  </main>
+
+  <footer class="admin-footer">
+    <div class="container admin-footer__inner">
+      <span>© <span data-shop-year>2026</span> Mây Hoa · Trang quản trị nội bộ</span>
+      <a href="index.html">Quay lại cửa hàng <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- HỘP THOẠI XÁC NHẬN XÓA -->
+  <dialog class="modal modal--confirm" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="modal__panel confirm-card">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Đóng hộp thoại xóa sản phẩm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <span class="confirm-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"/><path d="M10 11v5M14 11v5"/></svg>
+      </span>
+      <h2 id="confirmTitle">Xóa sản phẩm này?</h2>
+      <p id="confirmText">Sản phẩm sẽ bị xóa khỏi cửa hàng. Thao tác này không thể hoàn tác.</p>
+      <div class="confirm-card__actions">
+        <button class="btn btn--ghost" type="button" data-close-dialog>Giữ lại</button>
+        <button class="btn btn--danger" id="confirmDeleteBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg>
+          <span>Xóa sản phẩm</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" popover="manual" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
